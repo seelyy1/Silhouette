@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A141B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Silhouette">
+<title>Silhouette</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231A141B'/%3E%3Cpath d='M32 20 C32 36 40 42 40 52 C40 64 30 66 30 78' fill='none' stroke='%23E8A0B4' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M68 20 C68 36 60 42 60 52 C60 64 70 66 70 78' fill='none' stroke='%23E8A0B4' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#1A141B; --karte:#241C26; --linie:#332A36;
+  --rose:#E8A0B4; --rosedim:#B97E92; --apricot:#E9B98A;
+  --creme:#F4EBE8; --nebel:#9A8D98; --gruen:#9FCBA6;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0; background:var(--nacht); color:var(--creme);}
+body{font-family:'Outfit',system-ui,sans-serif; font-size:15px; line-height:1.45;
+  min-height:100dvh; display:flex; flex-direction:column;}
+.display{font-family:'Fraunces',Georgia,serif;}
+.num{font-variant-numeric:tabular-nums;}
+.cap{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--nebel); font-weight:500;}
+.wrap{width:100%; max-width:440px; margin:0 auto; padding:0 20px;}
+header{padding-top:calc(20px + env(safe-area-inset-top)); padding-bottom:14px;
+  display:flex; align-items:flex-end; justify-content:space-between;}
+.wordmark{font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:300;
+  font-size:24px; letter-spacing:.03em;}
+main{flex:1; overflow-y:auto; padding-bottom:110px; scrollbar-width:none;}
+main::-webkit-scrollbar{display:none;}
+.card{background:var(--karte); border:1px solid var(--linie); border-radius:18px; padding:16px; margin-bottom:14px;}
+.fade{animation:fade .35s ease both;}
+@keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none;}}
+input{background:var(--nacht); border:1px solid var(--linie); border-radius:12px;
+  color:var(--creme); padding:10px 12px; width:100%; font-size:15px; outline:none;
+  font-family:inherit; font-variant-numeric:tabular-nums;}
+input:focus-visible{border-color:var(--rose); box-shadow:0 0 0 2px rgba(232,160,180,.2);}
+input::placeholder{color:rgba(154,141,152,.55);}
+button{font-family:inherit; border:none; cursor:pointer; background:none; color:inherit; padding:0;}
+button:focus-visible{outline:2px solid var(--rose); outline-offset:2px; border-radius:10px;}
+.btn{width:100%; border-radius:12px; padding:12px; font-size:14px; font-weight:500;
+  background:var(--rose); color:var(--nacht); transition:opacity .2s;}
+.btn[disabled]{opacity:.4;}
+.btn.ok{background:var(--gruen);}
+.btn.ghost{background:var(--nacht); color:var(--creme); border:1px solid var(--linie);}
+.chip{padding:6px 12px; border-radius:999px; font-size:12px; font-weight:500;
+  background:var(--nacht); color:var(--nebel); border:1px solid var(--linie);}
+.chip.on{background:var(--rose); color:var(--nacht); border-color:var(--rose);}
+nav{position:fixed; left:0; right:0; bottom:0; pointer-events:none;}
+.navin{pointer-events:auto; max-width:440px; margin:0 auto; padding:0 20px;
+  padding-bottom:calc(14px + env(safe-area-inset-bottom));}
+.navbar{display:flex; background:rgba(36,28,38,.94); backdrop-filter:blur(12px);
+  border:1px solid var(--linie); border-radius:18px; padding:6px 8px;}
+.navbtn{flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:7px 0; color:var(--nebel); font-size:10px; font-weight:500; border-radius:12px;}
+.navbtn.on{color:var(--rose);}
+.navbtn svg{width:19px; height:19px;}
+.warn{margin:0 0 12px; font-size:12px; border-radius:12px; padding:9px 12px;
+  background:rgba(233,185,138,.13); color:var(--apricot); border:1px solid rgba(233,185,138,.27);}
+.exrow{display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left;
+  padding:10px; border-radius:12px;}
+.exrow.on{background:rgba(232,160,180,.09);}
+.box{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--nebel);
+  flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700;}
+.exrow.on .box{background:var(--rose); border-color:var(--rose); color:var(--nacht);}
+.hist{display:flex; justify-content:space-between; padding:9px 4px; font-size:13.5px;
+  border-bottom:1px solid var(--linie);}
+.hist:last-of-type{border-bottom:none;}
+a{color:var(--rose);}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+  <div>
+    <div class="wordmark">Silhouette</div>
+    <div class="cap" style="margin-top:2px">Dein Körperziel, vereint</div>
+  </div>
+  <div class="num" style="font-size:12px;color:var(--nebel)" id="hdrDate"></div>
+</header></div>
+<main><div class="wrap" id="view"></div></main>
+<nav><div class="navin"><div class="navbar" id="nav"></div></div></nav>
+
+<script>
+"use strict";
+/* ───────── Plan & Ziele ───────── */
+const START_KG=77.5, GOAL_KG=68;
+const TARGETS={
+  kcal:{min:1900,max:2100,label:"1.900–2.100 kcal"},
+  prot:{min:140,max:160,label:"140–160 g Protein"},
+  steps:{min:8000,max:10000,label:"8–10k Schritte"},
+};
+const PLAN={
+  A:{name:"Tag A",sub:"Schwer",ex:[
+    {n:"Einbeiniger Hip Thrust",s:"4 × 10–15 / Seite",tip:"Schultern an der Sofakante · Rucksack auf die Hüfte, sobald 15 leicht werden"},
+    {n:"Bulgarian Split Squats",s:"3 × 10–12 / Seite",tip:"Rucksack tragen · Oberkörper leicht vorgeneigt"},
+    {n:"Einbeiniges RDL",s:"3 × 10–12 / Seite",tip:"3 Sek. absenken"},
+    {n:"Fire Hydrants",s:"3 × 15–20 / Seite",tip:"Gluteus medius"},
+    {n:"Dead Bugs",s:"3 × 10",tip:"Rumpfkontrolle"}]},
+  B:{name:"Tag B",sub:"Pump",ex:[
+    {n:"Frog Pumps",s:"4 × 25–30",tip:"hohes Tempo, oben anspannen"},
+    {n:"Kickbacks (Vierfüßler)",s:"3 × 15–20 / Seite",tip:"oben 2 Sek. maximal anspannen"},
+    {n:"Side-lying Leg Raises",s:"3 × 20 / Seite",tip:"Gluteus medius → Hüftbreite"},
+    {n:"Einbeinige Glute Bridge",s:"3 × 15 / Seite",tip:"Ferse in den Boden drücken"},
+    {n:"Bauch-Vakuum + Plank",s:"3 Runden",tip:"flacher Bauch = Kontrolle, nicht Crunches"}]},
+  C:{name:"Tag C",sub:"Varianten",ex:[
+    {n:"Step-ups (Treppenstufe)",s:"3 × 10 / Seite",tip:"mit Rucksack · unteres Bein nicht mitschieben"},
+    {n:"Curtsy Lunges",s:"3 × 12 / Seite",tip:"Gluteus medius"},
+    {n:"Sumo Squats, langsam",s:"3 × 15",tip:"breiter Stand = Po statt Quadrizeps"},
+    {n:"Side-lying Leg Raises",s:"3 × 20 / Seite",tip:"Gluteus medius"},
+    {n:"Bauch-Vakuum + Plank",s:"3 Runden",tip:""}]},
+};
+const DAYS=["A","B","C"];
+
+/* ───────── Speicher ───────── */
+const K={meas:"sil-meas",work:"sil-work",daily:"sil-daily"};
+let storageWarn=false;
+function load(k,fb){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){storageWarn=true;return false;}}
+let meas=load(K.meas,[]), workouts=load(K.work,[]), daily=load(K.daily,[]);
+
+/* ───────── Helpers ───────── */
+const $=id=>document.getElementById(id);
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function fmtDate(iso){if(!iso)return"–";const p=iso.split("-");return p[2]+"."+p[1]+"."+p[0].slice(2);}
+function fmtNum(n,dec=1){return(n==null||isNaN(n))?"–":Number(n).toLocaleString("de-DE",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function parseNum(s){if(s===""||s==null)return null;const n=parseFloat(String(s).replace(",","."));return isNaN(n)?null:n;}
+function mondayISO(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* ───────── UI-State ───────── */
+const ui={tab:"heute",openDay:null,checked:new Set(),kgTmp:"",metric:"Gewicht",saved:{}};
+
+/* ───────── Silhouette-Figur (SVG) ───────── */
+function figureSVG(waist,hip){
+  const whr=(waist&&hip)?waist/hip:null;
+  const w=whr?clamp(52*whr*0.92,26,50):40, r=40,h=52,t=30,cx=90;
+  const col=whr?"var(--rose)":"var(--linie)", dot=whr?"var(--apricot)":"var(--nebel)";
+  const side=s=>{const R=cx+s*r,W=cx+s*w,H=cx+s*h,T=cx+s*t;
+    return `M ${R} 16 C ${R} 50, ${W} 62, ${W} 92 C ${W} 122, ${H} 128, ${H} 158 C ${H} 190, ${T} 200, ${T} 226`;};
+  return `<svg viewBox="0 0 180 240" style="width:100%;height:100%" role="img" aria-label="Silhouette aus Taille und Hüfte">
+    <path d="${side(-1)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="${side(1)}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="${cx-w}" y1="92" x2="${cx+w}" y2="92" stroke="var(--linie)" stroke-dasharray="3 5"/>
+    <line x1="${cx-h}" y1="158" x2="${cx+h}" y2="158" stroke="var(--linie)" stroke-dasharray="3 5"/>
+    <circle cx="${cx-w}" cy="92" r="3" fill="${dot}"/><circle cx="${cx-h}" cy="158" r="3" fill="${dot}"/>
+  </svg>`;
+}
+
+/* ───────── Liniendiagramm (SVG, ohne Libraries) ───────── */
+function lineChart(points,opts){
+  opts=opts||{};
+  const data=points.filter(p=>p.v!=null&&!isNaN(p.v));
+  if(data.length<2)return `<div style="text-align:center;padding:44px 0;color:var(--nebel);font-size:14px">Ab zwei Messungen erscheint hier deine Kurve.</div>`;
+  const W=320,H=195,P={t:14,r:12,b:26,l:38};
+  let min=Math.min.apply(null,data.map(d=>d.v)), max=Math.max.apply(null,data.map(d=>d.v));
+  if(opts.goal!=null){min=Math.min(min,opts.goal);max=Math.max(max,opts.goal);}
+  if(opts.domain){min=opts.domain[0];max=opts.domain[1];}
+  else{const pad=(max-min)*0.18||1;min-=pad;max+=pad;}
+  const X=i=>P.l+(W-P.l-P.r)*(data.length===1?0.5:i/(data.length-1));
+  const Y=v=>P.t+(H-P.t-P.b)*(1-(v-min)/(max-min));
+  const dec=opts.dec!=null?opts.dec:1;
+  const path=data.map((d,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(d.v).toFixed(1)).join(" ");
+  const yticks=[min,(min+max)/2,max].map(v=>
+    `<line x1="${P.l}" y1="${Y(v)}" x2="${W-P.r}" y2="${Y(v)}" stroke="var(--linie)" stroke-dasharray="3 6"/>
+     <text x="${P.l-6}" y="${Y(v)+3.5}" text-anchor="end" font-size="10" fill="var(--nebel)">${fmtNum(v,dec)}</text>`).join("");
+  const step=Math.max(1,Math.ceil(data.length/4));
+  const xlabels=data.map((d,i)=>(i%step===0||i===data.length-1)?
+    `<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--nebel)">${d.l}</text>`:"").join("");
+  const dots=data.map((d,i)=>`<circle cx="${X(i)}" cy="${Y(d.v)}" r="3" fill="var(--rose)"/>`).join("");
+  const goal=opts.goal!=null?
+    `<line x1="${P.l}" y1="${Y(opts.goal)}" x2="${W-P.r}" y2="${Y(opts.goal)}" stroke="var(--apricot)" stroke-dasharray="4 6"/>
+     <text x="${W-P.r}" y="${Y(opts.goal)-5}" text-anchor="end" font-size="10" fill="var(--apricot)">Ziel ${fmtNum(opts.goal,0)}</text>`:"";
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" class="num">${yticks}${goal}
+    <path d="${path}" fill="none" stroke="var(--rose)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${dots}${xlabels}</svg>`;
+}
+
+/* ───────── Tab: Heute ───────── */
+function vHeute(){
+  const last=meas.length?meas[meas.length-1]:null;
+  const kg=last?last.w:null;
+  const prog=kg!=null?clamp((START_KG-kg)/(START_KG-GOAL_KG),0,1):0;
+  const whr=(last&&last.t&&last.h)?last.t/last.h:null;
+  const today=todayISO();
+  const ex=daily.find(d=>d.d===today)||{};
+  const mon=mondayISO();
+  const done=new Set(workouts.filter(w=>w.d>=mon).map(w=>w.day));
+  const stat=(v,t)=>{const n=parseNum(v);if(n==null)return null;
+    if(n<t.min)return{txt:"unter Ziel",col:"var(--apricot)"};
+    if(n>t.max)return{txt:"über Ziel",col:"var(--apricot)"};
+    return{txt:"im Ziel ✓",col:"var(--gruen)"};};
+  const field=(id,label,ph,tgt,val)=>{const st=stat(val,tgt);
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">
+        <span style="font-size:14px">${label}</span>
+        <span style="font-size:12px;color:${st?st.col:"var(--nebel)"}">${st?st.txt:tgt.label}</span></div>
+      <input id="${id}" inputmode="numeric" placeholder="${ph}" value="${val!=null?val:""}" aria-label="${label}"></div>`;};
+  return `
+  <div class="card" style="display:flex;gap:12px">
+    <div style="width:38%;flex-shrink:0">${figureSVG(last&&last.t,last&&last.h)}</div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center">
+      <div class="cap">Aktuell</div>
+      <div class="display num" style="font-size:44px;font-weight:300;line-height:1.1">
+        ${kg!=null?fmtNum(kg):"–"}<span style="font-size:17px;color:var(--nebel)"> kg</span></div>
+      <div style="font-size:13.5px;color:var(--nebel);margin-top:3px">
+        ${kg!=null?("noch "+fmtNum(Math.max(kg-GOAL_KG,0))+" kg bis "+fmtNum(GOAL_KG,0)):"erste Messung eintragen"}</div>
+      <div style="height:6px;border-radius:99px;background:var(--linie);margin-top:11px;overflow:hidden">
+        <div style="height:100%;border-radius:99px;background:var(--rose);width:${(prog*100).toFixed(1)}%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px">
+        <div><div class="cap">Taille</div><div class="num" style="font-size:13.5px">${last&&last.t?fmtNum(last.t,0)+" cm":"–"}</div></div>
+        <div><div class="cap">Hüfte</div><div class="num" style="font-size:13.5px">${last&&last.h?fmtNum(last.h,0)+" cm":"–"}</div></div>
+        <div><div class="cap">WHR</div><div class="num" style="font-size:13.5px;color:var(--rose)">${whr?fmtNum(whr,2):"–"}</div></div>
+      </div></div></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <span class="cap">Diese Woche</span>
+      <span style="font-size:12px;color:var(--nebel)">${done.size} / 3–4 Einheiten</span></div>
+    <div style="display:flex;gap:8px;margin-top:11px">
+      ${DAYS.map(k=>`<div style="flex:1;border-radius:12px;padding:9px 0;text-align:center;font-size:14px;font-weight:500;
+        ${done.has(k)?"background:var(--rose);color:var(--nacht)":"background:var(--nacht);color:var(--nebel);border:1px solid var(--linie)"}">${k}</div>`).join("")}
+    </div></div>
+  <div class="card">
+    <div class="cap" style="margin-bottom:12px">Tages-Log · ${fmtDate(today)}</div>
+    ${field("fKcal","Kalorien","z. B. 2000",TARGETS.kcal,ex.kcal)}
+    ${field("fProt","Protein","z. B. 150",TARGETS.prot,ex.prot)}
+    ${field("fSteps","Schritte","z. B. 9000",TARGETS.steps,ex.steps)}
+    <button class="btn ${ui.saved.daily?"ok":""}" onclick="App.saveDaily()">${ui.saved.daily?"Gespeichert ✓":"Tag speichern"}</button>
+  </div>`;
+}
+
+/* ───────── Tab: Training ───────── */
+function lastOf(k){const l=workouts.filter(w=>w.day===k);return l.length?l[l.length-1]:null;}
+function vTraining(){
+  if(ui.openDay){
+    const k=ui.openDay,day=PLAN[k],n=ui.checked.size;
+    return `
+    <button onclick="App.closeDay()" style="display:flex;align-items:center;gap:4px;font-size:14px;color:var(--nebel);margin-bottom:14px">‹ Zurück</button>
+    <div class="display" style="font-size:28px;font-weight:300">${day.name} <span style="color:var(--rose)">· ${day.sub}</span></div>
+    <div style="font-size:12px;color:var(--nebel);margin:5px 0 14px">Letzte 2–3 Wiederholungen müssen brennen — sonst nächste Progressionsstufe.</div>
+    <div class="card" style="padding:8px">
+      ${day.ex.map((e,i)=>`<button class="exrow ${ui.checked.has(i)?"on":""}" onclick="App.toggleEx(${i})">
+        <span class="box">${ui.checked.has(i)?"✓":""}</span>
+        <span style="min-width:0">
+          <span style="display:block;font-size:15px">${esc(e.n)}</span>
+          <span class="num" style="display:block;font-size:12px;color:var(--rose)">${esc(e.s)}</span>
+          ${e.tip?`<span style="display:block;font-size:12px;color:var(--nebel);margin-top:2px">${esc(e.tip)}</span>`:""}
+        </span></button>`).join("")}
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <span style="font-size:14px">Rucksack-Gewicht</span><span style="font-size:12px;color:var(--nebel)">optional, in kg</span></div>
+      <input id="fKg" inputmode="decimal" placeholder="z. B. 12" value="${esc(ui.kgTmp)}" aria-label="Rucksack-Gewicht in kg" style="margin-bottom:12px">
+      <button class="btn ${ui.saved.work?"ok":""}" ${n===0?"disabled":""} onclick="App.saveWorkout()">
+        ${ui.saved.work?"Gespeichert ✓":"Training speichern ("+n+"/"+day.ex.length+")"}</button>
+    </div>`;
+  }
+  return `
+  <div class="cap" style="margin:2px 0 12px 2px">3–4 Einheiten pro Woche · im Wechsel A → B → C</div>
+  ${DAYS.map(k=>{const d=PLAN[k],last=lastOf(k);
+    return `<button style="width:100%;text-align:left" onclick="App.openDay('${k}')">
+    <div class="card" style="display:flex;align-items:center;gap:14px">
+      <div class="display" style="font-size:30px;font-weight:300;color:var(--rose);width:36px;text-align:center">${k}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:500">${d.sub}</div>
+        <div style="font-size:12px;color:var(--nebel);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.ex.map(e=>e.n).join(" · ")}</div></div>
+      <div style="text-align:right;flex-shrink:0"><div class="cap">Zuletzt</div>
+        <div class="num" style="font-size:12px;margin-top:2px">${last?fmtDate(last.d):"—"}</div></div>
+    </div></button>`;}).join("")}
+  <div class="card">
+    <div class="cap">Progression — in dieser Reihenfolge</div>
+    <div style="margin-top:9px;font-size:14px;display:grid;gap:6px">
+      <div><span style="color:var(--rose)">1</span>&nbsp; Wiederholungen bis zur oberen Angabe</div>
+      <div><span style="color:var(--rose)">2</span>&nbsp; Tempo: 3 Sek. runter, oben 1–2 Sek. anspannen</div>
+      <div><span style="color:var(--rose)">3</span>&nbsp; Rucksack schwerer packen</div>
+      <div><span style="color:var(--rose)">4</span>&nbsp; 1,5er-Wiederholungen</div>
+    </div></div>`;
+}
+
+/* ───────── Tab: Messung ───────── */
+function vMessung(){
+  const data=meas.map(m=>({l:fmtDate(m.d).slice(0,5),
+    v:ui.metric==="Gewicht"?m.w:ui.metric==="Taille"?m.t:ui.metric==="Hüfte"?m.h:(m.t&&m.h?m.t/m.h:null)}));
+  const opts=ui.metric==="Gewicht"?{goal:GOAL_KG,dec:1}:ui.metric==="WHR"?{domain:[0.6,1.05],dec:2}:{dec:0};
+  const rows=meas.slice(-10).reverse().map(m=>`<div class="hist num">
+    <span style="color:var(--nebel)">${fmtDate(m.d)}</span>
+    <span>${m.w!=null?fmtNum(m.w)+" kg":"–"}</span>
+    <span style="color:var(--nebel)">${m.t!=null?fmtNum(m.t,0):"–"} / ${m.h!=null?fmtNum(m.h,0):"–"}</span>
+    <span style="color:var(--rose)">${(m.t&&m.h)?fmtNum(m.t/m.h,2):"–"}</span></div>`).join("");
+  return `
+  <div class="card">
+    <div class="cap" style="margin-bottom:11px">Neue Messung · morgens, 1× pro Woche</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:9px">
+      <div><div style="font-size:12px;color:var(--nebel);margin-bottom:4px">Gewicht (kg)</div><input id="mW" inputmode="decimal" placeholder="–" aria-label="Gewicht in kg"></div>
+      <div><div style="font-size:12px;color:var(--nebel);margin-bottom:4px">Taille (cm)</div><input id="mT" inputmode="decimal" placeholder="–" aria-label="Taille in cm"></div>
+      <div><div style="font-size:12px;color:var(--nebel);margin-bottom:4px">Hüfte (cm)</div><input id="mH" inputmode="decimal" placeholder="–" aria-label="Hüfte in cm"></div>
+    </div>
+    <div style="font-size:12px;color:var(--nebel);margin-bottom:12px">Taille am Bauchnabel · Hüfte an der breitesten Po-Stelle</div>
+    <button class="btn ${ui.saved.meas?"ok":""}" onclick="App.saveMeas()">${ui.saved.meas?"Gespeichert ✓":"Messung speichern"}</button>
+  </div>
+  <div class="card">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+      ${["Gewicht","Taille","Hüfte","WHR"].map(m=>`<button class="chip ${ui.metric===m?"on":""}" onclick="App.setMetric('${m}')">${m}</button>`).join("")}
+    </div>
+    ${lineChart(data,opts)}
+  </div>
+  ${meas.length?`<div class="card" style="padding:10px 14px">${rows}
+    <div style="display:flex;justify-content:space-between;padding:8px 4px 2px">
+      <span class="cap">Datum</span><span class="cap">Gewicht</span><span class="cap">Taille/Hüfte</span><span class="cap">WHR</span></div></div>`:""}`;
+}
+
+/* ───────── Tab: Plan ───────── */
+function vPlan(){
+  const B=(t,c)=>`<div class="card"><div class="cap">${t}</div><div style="margin-top:8px;font-size:14px;line-height:1.55">${c}</div></div>`;
+  return `
+  <div class="card"><div class="cap">Das Ziel</div>
+    <div class="display" style="font-size:23px;font-weight:300;line-height:1.3;margin-top:6px">
+      Großer Po, schmale Taille,<br>schlanke Beine — <span style="color:var(--rose)">${fmtNum(GOAL_KG,0)} kg</span></div>
+    <div style="font-size:12px;color:var(--nebel);margin-top:8px">Start ${fmtNum(START_KG)} kg bei 175 cm · Tempo 0,4–0,5 kg pro Woche · Horizont 5–7 Monate. Po-Aufbau sichtbar nach 6–12 Monaten. Der Kontrast Taille/Hüfte macht die Silhouette.</div></div>
+  ${B("Ernährung täglich",`<div class="num" style="display:grid;gap:4px">
+    <div>Kalorien <span style="color:var(--rose)">1.900–2.100 kcal</span></div>
+    <div>Protein <span style="color:var(--rose)">140–160 g</span> — über den Schichttag verteilen</div>
+    <div>Fett mindestens <span style="color:var(--rose)">60 g</span> (Hormone)</div>
+    <div>Schritte <span style="color:var(--rose)">8.000–10.000</span></div>
+    <div>Schlaf ≥ 7 h, wann immer die Schicht es zulässt</div></div>`)}
+  ${B("Bewusst weglassen","Schwere Kniebeugen, Beinpresse, Beinstrecker (Quadrizeps) · Seitbeugen mit Gewicht, schwere Rotationen (verbreitern die Taille) · Shrugs, schweres Schulterdrücken, Latzug auf Breite · gezieltes Wadentraining.")}
+  ${B("Kontrollregel","Die letzten 2–3 Wiederholungen jedes Satzes müssen brennen und spürbar langsamer werden. Wenn nicht: nächste Progressionsstufe.")}
+  ${B("Nächste Anschaffung",`<span style="color:var(--rose)">Mini-Band-Set (~15 €)</span> — Abduktionen und Band-Walks für den Gluteus medius, kaum ersetzbar für die seitliche Po-Breite. Danach: verstellbare Kurzhanteln oder eine Kettlebell (16–24 kg).`)}
+  ${B("Messen","1× pro Woche morgens: Gewicht, Taille am Bauchnabel, Hüfte an der breitesten Po-Stelle. Die Waage täuscht bei gleichzeitigem Muskelaufbau — Maßband und Fotos zählen.")}
+  ${B("Daten sichern",`Deine Einträge liegen nur in diesem Browser auf diesem Gerät. Regelmäßig exportieren lohnt sich.
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px">
+      <button class="btn ghost" onclick="App.exportData()">Exportieren</button>
+      <label class="btn ghost" style="text-align:center;display:block">Importieren<input type="file" accept="application/json" style="display:none" onchange="App.importData(this)"></label>
+    </div>`)}`;
+}
+
+/* ───────── Navigation & Render ───────── */
+const ICONS={
+  heute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>',
+  training:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5L17.5 17.5"/><path d="M4 7l3-3 2 2-3 3z"/><path d="M15 18l3 3 2-2-3-3z"/><path d="M2 5l3-3"/><path d="M19 22l3-3"/></svg>',
+  messung:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="2"/><path d="M7 9v3M11 9v3M15 9v3"/></svg>',
+  plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/></svg>'
+};
+const TABS=[["heute","Heute"],["training","Training"],["messung","Messung"],["plan","Plan"]];
+
+function render(){
+  $("hdrDate").textContent=fmtDate(todayISO());
+  const warn=storageWarn?'<div class="warn">Speichern nicht möglich — prüfe, ob der Browser Website-Daten erlaubt (kein reiner Privatmodus).</div>':"";
+  const v=ui.tab==="heute"?vHeute():ui.tab==="training"?vTraining():ui.tab==="messung"?vMessung():vPlan();
+  $("view").innerHTML='<div class="fade">'+warn+v+'</div>';
+  $("nav").innerHTML=TABS.map(t=>`<button class="navbtn ${ui.tab===t[0]?"on":""}" aria-label="${t[1]}" onclick="App.setTab('${t[0]}')">${ICONS[t[0]]}<span>${t[1]}</span></button>`).join("");
+  document.querySelector("main").scrollTop=0;window.scrollTo(0,0);
+}
+function flash(flag){ui.saved[flag]=true;render();setTimeout(()=>{ui.saved[flag]=false;if(flag==="work"){ui.openDay=null;ui.checked=new Set();ui.kgTmp="";}render();},1300);}
+
+/* ───────── Aktionen ───────── */
+window.App={
+  setTab(t){ui.tab=t;ui.openDay=null;ui.checked=new Set();render();},
+  saveDaily(){
+    const e={d:todayISO(),kcal:parseNum($("fKcal").value),prot:parseNum($("fProt").value),steps:parseNum($("fSteps").value)};
+    daily=daily.filter(x=>x.d!==e.d).concat([e]).sort((a,b)=>a.d<b.d?-1:1);
+    save(K.daily,daily);flash("daily");},
+  openDay(k){ui.openDay=k;ui.checked=new Set();const l=lastOf(k);ui.kgTmp=(l&&l.kg!=null)?String(l.kg).replace(".",","):"";render();},
+  closeDay(){ui.openDay=null;ui.checked=new Set();render();},
+  toggleEx(i){ui.kgTmp=$("fKg")?$("fKg").value:ui.kgTmp;ui.checked.has(i)?ui.checked.delete(i):ui.checked.add(i);render();},
+  saveWorkout(){
+    const day=PLAN[ui.openDay];if(!ui.checked.size)return;
+    const done=day.ex.filter((_,i)=>ui.checked.has(i)).map(e=>e.n);
+    workouts=workouts.concat([{d:todayISO(),day:ui.openDay,done:done,kg:parseNum($("fKg").value)}]);
+    save(K.work,workouts);flash("work");},
+  saveMeas(){
+    const e={d:todayISO(),w:parseNum($("mW").value),t:parseNum($("mT").value),h:parseNum($("mH").value)};
+    if(e.w==null&&e.t==null&&e.h==null)return;
+    const prev=meas.find(m=>m.d===e.d)||{};
+    const merged={d:e.d,w:e.w!=null?e.w:prev.w,t:e.t!=null?e.t:prev.t,h:e.h!=null?e.h:prev.h};
+    meas=meas.filter(m=>m.d!==e.d).concat([merged]).sort((a,b)=>a.d<b.d?-1:1);
+    save(K.meas,meas);flash("meas");},
+  setMetric(m){ui.metric=m;render();},
+  exportData(){
+    const blob=new Blob([JSON.stringify({meas:meas,workouts:workouts,daily:daily},null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="silhouette-backup-"+todayISO()+".json";a.click();URL.revokeObjectURL(a.href);},
+  importData(input){
+    const f=input.files&&input.files[0];if(!f)return;
+    f.text().then(t=>{try{const d=JSON.parse(t);
+      if(Array.isArray(d.meas))meas=d.meas;
+      if(Array.isArray(d.workouts))workouts=d.workouts;
+      if(Array.isArray(d.daily))daily=d.daily;
+      save(K.meas,meas);save(K.work,workouts);save(K.daily,daily);render();
+    }catch(e){alert("Datei konnte nicht gelesen werden — bitte ein Silhouette-Backup (.json) wählen.");}});
+    input.value="";}
+};
+
+/* ───────── PWA: Manifest + Icon zur Laufzeit ───────── */
+(function(){
+  try{
+    const c=document.createElement("canvas");c.width=c.height=192;
+    const x=c.getContext("2d");
+    x.fillStyle="#1A141B";x.fillRect(0,0,192,192);
+    x.strokeStyle="#E8A0B4";x.lineWidth=11;x.lineCap="round";
+    x.beginPath();x.moveTo(62,38);x.bezierCurveTo(62,70,78,80,78,100);x.bezierCurveTo(78,124,58,128,58,152);x.stroke();
+    x.beginPath();x.moveTo(130,38);x.bezierCurveTo(130,70,114,80,114,100);x.bezierCurveTo(114,124,134,128,134,152);x.stroke();
+    const icon=c.toDataURL("image/png");
+    const man={name:"Silhouette",short_name:"Silhouette",start_url:location.href,scope:location.href,
+      display:"standalone",background_color:"#1A141B",theme_color:"#1A141B",
+      icons:[{src:icon,sizes:"192x192",type:"image/png"},{src:icon,sizes:"512x512",type:"image/png"}]};
+    const l=document.createElement("link");l.rel="manifest";
+    l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:"application/json"}));
+    document.head.appendChild(l);
+    const a=document.createElement("link");a.rel="apple-touch-icon";a.href=icon;document.head.appendChild(a);
+  }catch(e){}
+})();
+
+render();
+</script>
+</body>
+</html>
