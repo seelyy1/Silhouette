@@ -96,12 +96,14 @@ const TARGETS={
   steps:{min:8000,max:10000,label:"8–10k Schritte"},
 };
 const PLAN={
-  A:{name:"Tag A",sub:"Schwer",ex:[
-    {n:"Einbeiniger Hip Thrust",s:"4 × 10–15 / Seite",tip:"Schultern an der Sofakante · Rucksack auf die Hüfte, sobald 15 leicht werden"},
-    {n:"Bulgarian Split Squats",s:"3 × 10–12 / Seite",tip:"Rucksack tragen · Oberkörper leicht vorgeneigt"},
-    {n:"Einbeiniges RDL",s:"3 × 10–12 / Seite",tip:"3 Sek. absenken"},
-    {n:"Fire Hydrants",s:"3 × 15–20 / Seite",tip:"Gluteus medius"},
-    {n:"Dead Bugs",s:"3 × 10",tip:"Rumpfkontrolle"}]},
+  A:{name:"Tag A",sub:"Schwer",
+    warm:'<span style="color:var(--apricot)">Aufwecker davor: 1 Satz Frog Pumps (20) + Side-lying Raises (10 / Seite).</span><br>',
+    ex:[
+    {n:"Hip Thrust, Füße erhöht",s:"4 × 12–15",tip:"Füße auf Stuhl · Schultern an der Sofakante · Rucksack auf der Hüfte · oben 2 Sek. pressen, Becken einrollen"},
+    {n:"Reverse Lunges",s:"3 × 10–12 / Seite",tip:"mit Rucksack · langer Schritt zurück · über die vordere Ferse hochdrücken"},
+    {n:"B-Stance RDL",s:"3 × 10–12 / Seite",tip:"Rucksack in den Händen · hinterer Fuß nur Stütze · Hüfte weit nach hinten, bis es im Po zieht"},
+    {n:"Curtsy Lunges oder Side-lying Leg Raises",s:"3 × 15 / Seite",tip:"nimm die, die du lieber machst"},
+    {n:"Bauch-Vakuum + Plank",s:"3 Runden",tip:"wie an B und C"}]},
   B:{name:"Tag B",sub:"Pump",ex:[
     {n:"Frog Pumps",s:"4 × 25–30",tip:"hohes Tempo, oben anspannen"},
     {n:"Kickbacks (Vierfüßler)",s:"3 × 15–20 / Seite",tip:"oben 2 Sek. maximal anspannen"},
@@ -244,7 +246,7 @@ function vTraining(){
     return `
     <button onclick="App.closeDay()" style="display:flex;align-items:center;gap:4px;font-size:14px;color:var(--nebel);margin-bottom:14px">‹ Zurück</button>
     <div class="display" style="font-size:28px;font-weight:300">${day.name} <span style="color:var(--rose)">· ${day.sub}</span></div>
-    <div style="font-size:12px;color:var(--nebel);margin:5px 0 14px">Letzte 2–3 Wiederholungen müssen brennen — sonst nächste Progressionsstufe.</div>
+    <div style="font-size:12px;color:var(--nebel);margin:5px 0 14px">${day.warm||""}Letzte 2–3 Wiederholungen müssen brennen — sonst nächste Progressionsstufe.</div>
     <div class="card" style="padding:8px">
       ${day.ex.map((e,i)=>`<button class="exrow ${ui.checked.has(i)?"on":""}" onclick="App.toggleEx(${i})">
         <span class="box">${ui.checked.has(i)?"✓":""}</span>
